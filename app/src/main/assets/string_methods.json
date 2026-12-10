@@ -1,0 +1,21 @@
+{
+  "topic": "String Methods",
+  "language": "java",
+  "questions": [
+    {
+      "id": "str-001",
+      "question": "Write a method that reverses a String without using StringBuilder.reverse().",
+      "answer": "static String rev(String s) {\n    char[] c = s.toCharArray();\n    for (int i = 0, j = c.length - 1; i < j; i++, j--) {\n        char t = c[i]; c[i] = c[j]; c[j] = t;\n    }\n    return new String(c);\n}"
+    },
+    {
+      "id": "str-002",
+      "question": "Check whether a String is a palindrome, ignoring case and non-alphanumeric characters.",
+      "answer": "static boolean isPal(String s) {\n    String t = s.toLowerCase().replaceAll(\"[^a-z0-9]\", \"\");\n    return new StringBuilder(t).reverse().toString().equals(t);\n}"
+    },
+    {
+      "id": "str-003",
+      "question": "Count how many times each character appears in a String (use a Map).",
+      "answer": "Map<Character,Integer> m = new HashMap<>();\nfor (char ch : s.toCharArray())\n    m.merge(ch, 1, Integer::sum);"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "topic": "Multithreading",
+  "language": "java",
+  "questions": [
+    {
+      "id": "mt-001",
+      "question": "Start two threads that each print their name 3 times, and wait for both to finish.",
+      "answer": "Runnable r = () -> {\n    for (int i = 0; i < 3; i++)\n        System.out.println(Thread.currentThread().getName());\n};\nThread a = new Thread(r, \"A\"), b = new Thread(r, \"B\");\na.start(); b.start();\na.join(); b.join();"
+    },
+    {
+      "id": "mt-002",
+      "question": "Make a counter that is safe to increment from many threads (two different ways).",
+      "answer": "// 1) synchronized\nclass C { private int n; synchronized void inc() { n++; } }\n// 2) atomic\nAtomicInteger n = new AtomicInteger();\nn.incrementAndGet();"
+    }
+  ]
+}
